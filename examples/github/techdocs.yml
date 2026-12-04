@@ -1,0 +1,26 @@
+# .github/workflows/techdocs.yml — build TechDocs in CI and publish to Amazon S3 (portal only reads).
+name: techdocs
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "mkdocs.yml"]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: docs
+    steps:
+      - uses: actions/checkout@<sha>
+      - uses: actions/setup-python@<sha>
+        with: { python-version: "3.12" }
+      - run: pip install mkdocs-techdocs-core && npm install -g @techdocs/cli
+      - uses: aws-actions/configure-aws-credentials@<sha>
+        with:
+          role-to-assume: ${{ vars.TECHDOCS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: techdocs-cli generate --no-docker --verbose
+      - run: >
+          techdocs-cli publish --publisher-type awsS3 --storage-name "${{ vars.TECHDOCS_BUCKET }}"
+          --entity "default/Component/${{ github.event.repository.name }}"
