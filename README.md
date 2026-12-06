@@ -1,6 +1,12 @@
-# Cloud DevOps & Platform Engineering Series: Design and Implementation of Enterprise "Developer Platform" and "Self-Service Portal" on AWS and Azure Platforms
+# Cloud DevOps & Platform Engineering Series: 
+==============================================
 
-## Part 2 of 4 — Enterprise Self-Service Portal on AWS: design, production runbooks and a deployment-ready POC
+Design and Implementation of Enterprise "Developer Platform" and "Self-Service Portal" on AWS and Azure Platforms
+
+## Part 2 of 4 — Enterprise Self-Service Portal on AWS: 
+======================================================
+
+design, production runbooks and a deployment-ready POC
 
 **An enterprise developer portal (Backstage) on Amazon Web Services: the front door to the
 [AWS Developer Platform](https://github.com/Cloud-Deployment-Resources-asimshahibm/Platform-Engineering-AWS-Developer-Platform).**
